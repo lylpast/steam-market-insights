@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <title>Steam Data Analysis - Advanced Insights</title>
+    <meta content="Responsive admin theme build on top of Bootstrap 4" name="description">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/metismenu.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/custom.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div class="header-bg">
+        <header id="topnav">
+            <!-- 顶部导航栏 -->
+            <div class="topbar-main">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <a href="/home" class="brand">
+                            <svg class="brand-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+                                <path d="M8 20l5-6 4 4 6-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                            </svg>
+                            <span class="brand-text">STEAM 数据分析</span>
+                        </a>
+
+                        <ul class="topbar-right">
+                            <li class="topbar-item d-none d-md-inline-flex">
+                                <a class="fullscreen-btn" href="#" id="btn-fullscreen">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                                    <span class="fs-tip">全屏</span>
+                                </a>
+                            </li>
+                            <li class="topbar-item">
+                                <div class="user-capsule dropdown">
+                                    <a class="user-toggle dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                                        <span class="user-avatar">{{ username[0] }}</span>
+                                        <span class="user-name">{{ username }}</span>
+                                        <i class="mdi mdi-chevron-down user-arrow"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right user-menu">
+                                        <div class="user-menu-head">
+                                            <span class="user-avatar sm">{{ username[0] }}</span>
+                                            <div>
+                                                <div class="user-menu-label">当前用户</div>
+                                                <div class="user-menu-name">{{ username }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-power text-danger"></i> 退出登录</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="topbar-item d-lg-none">
+                                <a class="navbar-toggle nav-link">
+                                    <div class="lines"><span></span><span></span><span></span></div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标题栏 -->
+            <div class="page-head">
+                <div class="container-fluid">
+                    <div class="page-head-inner">
+                        <h2 class="page-head-title">高级洞察</h2>
+                        <ol class="breadcrumb page-head-crumb">
+                            <li class="breadcrumb-item">数据分析</li>
+                            <li class="breadcrumb-item active">高级洞察</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 菜单 -->
+            <div class="navbar-custom">
+                <div class="container-fluid">
+                    <div id="navigation">
+                        <ul class="navigation-menu">
+                            <li class="has-submenu">
+                                <a href="/home"><i class="dripicons-home"></i> 首页 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/table"><i class="dripicons-document-new"></i> 数据表格 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/search"><i class="dripicons-search"></i> 游戏搜索 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/price"><i class="dripicons-graph-bar"></i> 数据分析 </a>
+                                <ul class="submenu">
+                                    <li><a href="/price">价格分析</a></li>
+                                    <li><a href="/type">类型分析</a></li>
+                                    <li><a href="/review">评价分析</a></li>
+                                    <li><a href="/year">年份分析</a></li>
+                                    <li><a href="/advanced">高级洞察</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <div class="wrapper">
+        <div class="container-fluid">
+
+            <!-- 行1：厂商图鉴 -->
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">开发者高产榜 & 质量控制 (Top Producers)</h4>
+                            <div id="chart_dev_producers" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">发行商良心指数 (Price vs Discount)</h4>
+                            <div id="chart_pub_conscience" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 行2：标签降维打击 -->
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-success">游戏财富密码 (最高好评率组合)</h4>
+                            <div id="chart_wealth_codes" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-danger">游戏毒药标签 (最低好评率组合)</h4>
+                            <div id="chart_poison_tags" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 行3：硬件与优化灾难 -->
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">内存配置杀手榜 (Highest RAM Req)</h4>
+                            <div id="chart_hardware_killers" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-warning">优化灾难榜 (高配置要求 & 低好评率)</h4>
+                            <div id="chart_optimization_disasters" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 行4：NLP 词云 -->
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-success">好评文本 NLP 词云 (Positive Wordcloud)</h4>
+                            <div id="chart_pos_wordcloud" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-danger">差评文本 NLP 词云 (Negative Wordcloud)</h4>
+                            <div id="chart_neg_wordcloud" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        Copyright &copy; 2025. Steam Game Analysis
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/jquery.slimscroll.js"></script>
+    <script src="/static/js/waves.min.js"></script>
+    <script src="/static/js/echarts.js"></script>
+    <!-- 引入词云组件插件 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+
+    <script>
+        // 接收后端传来的 JSON 数据
+
+        // 【关键修复】：直接接收 JSON 对象，防止被游戏名里的单引号截断导致 JS 崩溃
+        var devData = {{ developer_analysis|safe }} || {};
+        var optData = {{ optimization_analysis|safe }} || {};
+        var tagData = {{ tag_correlation|safe }} || {};
+        var nlpData = {{ nlp_wordcloud|safe }} || {};
+
+        // ==========================================
+        // 图表 1: 开发者高产榜 (Bar + Line 双轴)
+        // ==========================================
+        if (devData.top_producers) {
+            var prodKeys = Object.keys(devData.top_producers);
+            var prodCounts = prodKeys.map(k => devData.top_producers[k].count);
+            var prodReviews = prodKeys.map(k => devData.top_producers[k].avg_review);
+
+            var chart1 = echarts.init(document.getElementById('chart_dev_producers'));
+            chart1.setOption({
+                tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+                legend: { data: ['游戏数量', '平均好评率'] },
+                grid: { left: '3%', right: '3%', bottom: '25%', containLabel: true },
+                xAxis: { type: 'category', data: prodKeys, axisLabel: { interval: 0, rotate: 30, fontSize: 10 } },
+                yAxis: [
+                    { type: 'value', name: '游戏数量', minInterval: 1 },
+                    { type: 'value', name: '好评率(%)', min: 0, max: 100 }
+                ],
+                series: [
+                    { name: '游戏数量', type: 'bar', data: prodCounts, itemStyle: { color: '#0e86e7' } },
+                    { name: '平均好评率', type: 'line', yAxisIndex: 1, data: prodReviews, itemStyle: { color: '#28a745' }, smooth: true }
+                ]
+            });
+        }
+
+        // ==========================================
+        // 图表 2: 发行商良心指数
+        // ==========================================
+        if (devData.publisher_conscience) {
+            var pubKeys = Object.keys(devData.publisher_conscience);
+            var pubPrices = pubKeys.map(k => devData.publisher_conscience[k].avg_origin_price);
+            var pubDiscounts = pubKeys.map(k => devData.publisher_conscience[k].avg_discount);
+
+            var chart2 = echarts.init(document.getElementById('chart_pub_conscience'));
+            chart2.setOption({
+                tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                legend: { data: ['平均原价($)', '平均折扣(%)'] },
+                grid: { left: '3%', right: '3%', bottom: '25%', containLabel: true },
+                xAxis: { type: 'category', data: pubKeys, axisLabel: { interval: 0, rotate: 30, fontSize: 10 } },
+                yAxis: [
+                    { type: 'value', name: '平均原价' },
+                    { type: 'value', name: '平均折扣', max: 100 }
+                ],
+                series: [
+                    { name: '平均原价($)', type: 'bar', data: pubPrices, itemStyle: { color: '#f6d365' } },
+                    { name: '平均折扣(%)', type: 'line', yAxisIndex: 1, data: pubDiscounts, itemStyle: { color: '#dc3545' }, smooth: true }
+                ]
+            });
+        }
+
+        // ==========================================
+        // 图表 3 & 4: 财富密码 vs 毒药标签 (横向条形图)
+        // ==========================================
+        if (tagData.wealth_codes) {
+            var wealthKeys = Object.keys(tagData.wealth_codes).reverse();
+            var wealthVals = Object.values(tagData.wealth_codes).reverse();
+            echarts.init(document.getElementById('chart_wealth_codes')).setOption({
+                tooltip: { trigger: 'axis' },
+                grid: { left: '35%', right: '5%', bottom: '5%', top: '5%' },
+                xAxis: { type: 'value', min: 70, max: 100 },
+                yAxis: { type: 'category', data: wealthKeys, axisLabel: { fontSize: 11 } },
+                series: [{ type: 'bar', data: wealthVals, itemStyle: { color: '#28a745' }, label: {show: true, position: 'right', formatter: '{c}%'} }]
+            });
+        }
+
+        if (tagData.poison_tags) {
+            var poisonKeys = Object.keys(tagData.poison_tags).reverse();
+            var poisonVals = Object.values(tagData.poison_tags).reverse();
+            echarts.init(document.getElementById('chart_poison_tags')).setOption({
+                tooltip: { trigger: 'axis' },
+                grid: { left: '35%', right: '5%', bottom: '5%', top: '5%' },
+                xAxis: { type: 'value', min: 0, max: 100 },
+                yAxis: { type: 'category', data: poisonKeys, axisLabel: { fontSize: 11 } },
+                series: [{ type: 'bar', data: poisonVals, itemStyle: { color: '#dc3545' }, label: {show: true, position: 'right', formatter: '{c}%'} }]
+            });
+        }
+
+        // ==========================================
+        // 图表 5 & 6: 内存杀手 vs 优化灾难
+        // ==========================================
+        if (optData.hardware_killers) {
+            var hkKeys = Object.keys(optData.hardware_killers).reverse();
+            var hkVals = Object.values(optData.hardware_killers).reverse();
+            echarts.init(document.getElementById('chart_hardware_killers')).setOption({
+                tooltip: { trigger: 'axis' },
+                grid: { left: '35%', right: '5%', bottom: '5%', top: '5%' },
+                xAxis: { type: 'value', name: 'RAM (GB)' },
+                yAxis: { type: 'category', data: hkKeys, axisLabel: { fontSize: 10, width: 120, overflow: 'truncate' } },
+                series: [{ type: 'bar', data: hkVals, itemStyle: { color: '#6f42c1' }, label: {show: true, position: 'right', formatter: '{c} GB'} }]
+            });
+        }
+
+        if (optData.optimization_disasters) {
+            var disKeys = Object.keys(optData.optimization_disasters).reverse();
+            var disReviews = disKeys.map(k => optData.optimization_disasters[k].review);
+            echarts.init(document.getElementById('chart_optimization_disasters')).setOption({
+                tooltip: { trigger: 'axis' },
+                grid: { left: '35%', right: '5%', bottom: '5%', top: '5%' },
+                xAxis: { type: 'value', name: '好评率(%)', max: 100 },
+                yAxis: { type: 'category', data: disKeys, axisLabel: { fontSize: 10, width: 120, overflow: 'truncate' } },
+                series: [{ type: 'bar', data: disReviews, itemStyle: { color: '#fd7e14' }, label: {show: true, position: 'right', formatter: '{c}%'} }]
+            });
+        }
+
+        // ==========================================
+        // 图表 7 & 8: NLP 词云
+        // ==========================================
+        function drawWordCloud(elementId, dataObj, colorSeries) {
+            if (!dataObj) return;
+            var chartData = Object.keys(dataObj).map(k => ({ name: k, value: dataObj[k] }));
+            var chart = echarts.init(document.getElementById(elementId));
+            chart.setOption({
+                tooltip: { show: true },
+                series: [{
+                    type: 'wordCloud',
+                    shape: 'circle',
+                    left: 'center', top: 'center', width: '90%', height: '90%',
+                    sizeRange: [12, 50],
+                    rotationRange: [-45, 45],
+                    gridSize: 8,
+                    textStyle: {
+                        color: function () {
+                            return colorSeries[Math.floor(Math.random() * colorSeries.length)];
+                        }
+                    },
+                    data: chartData
+                }]
+            });
+        }
+
+        if (nlpData.positive_keywords) {
+            drawWordCloud('chart_pos_wordcloud', nlpData.positive_keywords, ['#28a745', '#20c997', '#17a2b8', '#8fdf82']);
+        }
+        if (nlpData.negative_keywords) {
+            drawWordCloud('chart_neg_wordcloud', nlpData.negative_keywords, ['#dc3545', '#e83e8c', '#fd7e14', '#f5c6cb']);
+        }
+
+    </script>
+</body>
+</html>

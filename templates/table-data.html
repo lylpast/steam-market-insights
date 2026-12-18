@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <title>Steam 数据分析平台 - 数据表格</title>
+
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/metismenu.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/custom.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+    <div class="header-bg">
+        <header id="topnav">
+            <div class="topbar-main">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <a href="/home" class="brand">
+                            <svg class="brand-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+                                <path d="M8 20l5-6 4 4 6-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                            </svg>
+                            <span class="brand-text">STEAM 数据分析</span>
+                        </a>
+
+                        <ul class="topbar-right">
+                            <li class="topbar-item d-none d-md-inline-flex">
+                                <a class="fullscreen-btn" href="#" id="btn-fullscreen">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                                    <span class="fs-tip">全屏</span>
+                                </a>
+                            </li>
+                            <li class="topbar-item">
+                                <div class="user-capsule dropdown">
+                                    <a class="user-toggle dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                                        <span class="user-avatar">{{ username[0] }}</span>
+                                        <span class="user-name">{{ username }}</span>
+                                        <i class="mdi mdi-chevron-down user-arrow"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right user-menu">
+                                        <div class="user-menu-head">
+                                            <span class="user-avatar sm">{{ username[0] }}</span>
+                                            <div>
+                                                <div class="user-menu-label">当前用户</div>
+                                                <div class="user-menu-name">{{ username }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-power text-danger"></i> 退出登录</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="topbar-item d-lg-none">
+                                <a class="navbar-toggle nav-link">
+                                    <div class="lines"><span></span><span></span><span></span></div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-head">
+                <div class="container-fluid">
+                    <div class="page-head-inner">
+                        <h2 class="page-head-title">游戏数据表格</h2>
+                        <ol class="breadcrumb page-head-crumb">
+                            <li class="breadcrumb-item active">Steam Games Data Table</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navbar-custom">
+                <div class="container-fluid">
+                    <div id="navigation">
+                        <ul class="navigation-menu">
+                            <li class="has-submenu">
+                                <a href="/home"><i class="dripicons-home"></i> 首页 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/table"><i class="dripicons-document-new"></i> 数据表格 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/search"><i class="dripicons-search"></i> 游戏搜索 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/price"><i class="dripicons-graph-bar"></i> 数据分析 </a>
+                                <ul class="submenu">
+                                    <li><a href="/price">价格分析</a></li>
+                                    <li><a href="/type">类型分析</a></li>
+                                    <li><a href="/review">评价分析</a></li>
+                                    <li><a href="/year">年份分析</a></li>
+                                    <li><a href="/advanced">高级洞察</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <div class="wrapper">
+        <div class="container-fluid">
+
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card table-card">
+                        <div class="table-toolbar">
+                            <div>
+                                <div class="title">游戏数据明细</div>
+                                <div class="count">共收录 <strong>{{ table_data|length }}</strong> 款游戏 · 支持搜索与排序</div>
+                            </div>
+                            <div class="text-muted small">点击游戏封面可前往 Steam 商店</div>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="datatable" class="table dt-responsive" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>游戏名称</th>
+                                        <th>封面</th>
+                                        <th>简介</th>
+                                        <th>类型</th>
+                                        <th>现价</th>
+                                        <th>评价</th>
+                                        <th>发售日期</th>
+                                        <th>平台</th>
+                                        <th>开发商 / 发行商</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for res in table_data %}
+                                    <tr>
+                                        <td>{{ res["id"] }}</td>
+                                        <td class="name-cell">{{ res["name"] }}</td>
+                                        <td>
+                                            <a href="{{ res["detail"] }}" target="_blank">
+                                                <img src="{{ res["icon"] }}" alt="cover">
+                                            </a>
+                                        </td>
+                                        <td class="cell-desc text-muted">{{ res["description"] }}</td>
+                                        <td class="cell-tags">
+                                            {% for item in res["types"] %}
+                                                <span class="cell-badge">{{ item }}</span>
+                                            {% endfor %}
+                                        </td>
+                                        <td class="price-cell">${{ res["price"] }}</td>
+                                        <td class="text-nowrap">{{ res["review"] }}</td>
+                                        <td class="text-nowrap">{{ res["release_date"] }}</td>
+                                        <td class="cell-tags">
+                                            {% for item in res["platform"] %}
+                                                <span class="cell-badge">{{ item }}</span>
+                                            {% endfor %}
+                                        </td>
+                                        <td class="text-nowrap">
+                                            {% for item in res["firm"] %}
+                                                <div>{{ item }}</div>
+                                            {% endfor %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        Copyright &copy; 2025. Steam Game Analysis Platform
+    </footer>
+
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/jquery.slimscroll.js"></script>
+    <script src="/static/js/waves.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/echarts.js"></script>
+    <script src="/static/js/jquery.dataTables.min.js"></script>
+    <script src="/static/js/dataTables.bootstrap4.min.js"></script>
+    <script src="/static/js/datatables.init.js"></script>
+
+</body>
+</html>

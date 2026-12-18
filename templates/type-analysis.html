@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <title>Steam Data Analysis - Type Analysis</title>
+    <meta content="Responsive admin theme build on top of Bootstrap 4" name="description">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/metismenu.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/custom.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div class="header-bg">
+        <header id="topnav">
+            <div class="topbar-main">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <a href="/home" class="brand">
+                            <svg class="brand-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+                                <path d="M8 20l5-6 4 4 6-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                            </svg>
+                            <span class="brand-text">STEAM 数据分析</span>
+                        </a>
+
+                        <ul class="topbar-right">
+                            <li class="topbar-item d-none d-md-inline-flex">
+                                <a class="fullscreen-btn" href="#" id="btn-fullscreen">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                                    <span class="fs-tip">全屏</span>
+                                </a>
+                            </li>
+                            <li class="topbar-item">
+                                <div class="user-capsule dropdown">
+                                    <a class="user-toggle dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                                        <span class="user-avatar">{{ username[0] }}</span>
+                                        <span class="user-name">{{ username }}</span>
+                                        <i class="mdi mdi-chevron-down user-arrow"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right user-menu">
+                                        <div class="user-menu-head">
+                                            <span class="user-avatar sm">{{ username[0] }}</span>
+                                            <div>
+                                                <div class="user-menu-label">当前用户</div>
+                                                <div class="user-menu-name">{{ username }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-power text-danger"></i> 退出登录</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="topbar-item d-lg-none">
+                                <a class="navbar-toggle nav-link">
+                                    <div class="lines"><span></span><span></span><span></span></div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="page-head">
+                <div class="container-fluid">
+                    <div class="page-head-inner">
+                        <h2 class="page-head-title">类型分析</h2>
+                        <ol class="breadcrumb page-head-crumb">
+                            <li class="breadcrumb-item">数据分析</li>
+                            <li class="breadcrumb-item active">类型分析</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="navbar-custom">
+                <div class="container-fluid">
+                    <div id="navigation">
+                        <ul class="navigation-menu">
+                            <li class="has-submenu">
+                                <a href="/home"><i class="dripicons-home"></i> 首页 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/table"><i class="dripicons-document-new"></i> 数据表格 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/search"><i class="dripicons-search"></i> 游戏搜索 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/price"><i class="dripicons-graph-bar"></i> 数据分析 </a>
+                                <ul class="submenu">
+                                    <li><a href="/price">价格分析</a></li>
+                                    <li><a href="/type">类型分析</a></li>
+                                    <li><a href="/review">评价分析</a></li>
+                                    <li><a href="/year">年份分析</a></li>
+                                    <li><a href="/advanced">高级洞察</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        </div>
+                </div>
+            </div>
+            </header>
+        </div>
+    <div class="wrapper">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">Top 20 游戏类型 (数量)</h4>
+                            <div id="type_count_chart" style="width: 100%;height: 600px"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">Top 20 类型性价比分析 (气泡图)</h4>
+                            <div id="type_quadrant_chart" style="width: 100%;height: 600px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    <footer class="footer">
+        Copyright &copy; 2025. Steam Game Analysis
+    </footer>
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/jquery.slimscroll.js"></script>
+    <script src="/static/js/waves.min.js"></script>
+    <script src="/static/js/echarts.js"></script>
+
+    {#  【图表1】类型-数量 柱状图  #}
+    <script>
+        var typeData = JSON.parse('{{ types_part|safe }}');
+        var keys1 = Object.keys(typeData);
+        var values1 = Object.values(typeData);
+
+        var chartDom1 = document.getElementById('type_count_chart');
+        var myChart1 = echarts.init(chartDom1);
+        var option1 = {
+            tooltip: { trigger: 'axis' },
+            yAxis: {
+                type: 'category',
+                data: keys1.reverse(), // 倒序，让数量最多的在顶部
+                name: '游戏类型',
+                axisLabel: { fontSize: 12, interval: 0 }
+            },
+            xAxis: { name: '游戏数量', type: 'value' },
+            series: [{
+                data: values1.reverse(),
+                type: 'bar',
+                itemStyle: {
+                    color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                        {offset: 0, color: '#38bdf8'},
+                        {offset: 1, color: '#2563eb'}
+                    ])
+                }
+            }]
+        };
+        myChart1.setOption(option1);
+    </script>
+
+    {#  【图表2】性价比四象限 气泡图 #}
+    <script>
+        // 数据格式: [ [avg_price, avg_review, count, type_name], ... ]
+        var quadrantData = JSON.parse('{{ type_quadrant_data|safe }}');
+
+        var chartDom2 = document.getElementById('type_quadrant_chart');
+        var myChart2 = echarts.init(chartDom2);
+        var option2 = {
+            title: {
+                text: 'X轴:平均价格，Y轴:平均好评率，大小:游戏数量'
+            },
+            grid: {
+                left: '10%',
+                right: '15%',
+                bottom: '10%',
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: function (params) {
+                    var data = params.value;
+                    return data[3] + '<br/>' +
+                           '平均价格: $' + data[0] + '<br/>' +
+                           '平均好评: ' + data[1] + '%<br/>' +
+                           '游戏数量: ' + data[2];
+                }
+            },
+
+            // ▼▼▼ 【在这里添加新功能：数据缩放】 ▼▼▼
+                dataZoom: [
+<!--                    {-->
+<!--                        type: 'slider', // 在 X 轴底部添加一个滑块-->
+<!--                        xAxisIndex: 0,  // 控制第一个 X 轴-->
+<!--                        filterMode: 'none', // 'filter' 模式会重新计算, 'none' 只是缩放-->
+<!--                        bottom: '1%', // 放在图表底部 3% 的位置-->
+<!--                        minSpan: 50-->
+<!--                    },-->
+<!--                    {-->
+<!--                        type: 'slider', // 在 Y 轴右侧添加一个滑块-->
+<!--                        yAxisIndex: 0,  // 控制第一个 Y 轴-->
+<!--                        filterMode: 'none',-->
+<!--                        right: '1%', // 放在图表右侧 3% 的位置-->
+<!--                        top: '15%',   // 垂直居中-->
+<!--                        minSpan: 50-->
+<!--                    },-->
+                    {
+                        type: 'inside', // 允许鼠标滚轮在 X 轴上缩放
+                        xAxisIndex: 0,
+                        filterMode: 'none',
+                        minSpan: 50
+                    },
+                    {
+                        type: 'inside', // 允许鼠标滚轮在 Y 轴上缩放
+                        yAxisIndex: 0,
+                        filterMode: 'none',
+                        minSpan: 50
+                    }
+                ],
+
+
+
+            xAxis: {
+                type: 'value',
+                name: '平均价格 ($)',
+                splitLine: { show: true },
+                min: 15
+            },
+            yAxis: {
+                type: 'value',
+                name: '平均好评率 (%)',
+                min: 60, // 从50开始
+                splitLine: { show: true }
+            },
+            // 视觉映射，用气泡大小表示数量
+            visualMap: {
+                show: false,
+                min: 0,
+                max: Math.max.apply(null, quadrantData.map(item => item[2])), // 自动计算最大值
+                dimension: 2, // 绑定到数据的第3个维度 (count)
+                inRange: {
+                    symbolSize: [10, 100] // 气泡大小范围
+                }
+            },
+            series: [{
+                type: 'scatter',
+                data: quadrantData,
+
+                // ⬇️ 【第1步】默认隐藏所有标签
+                label: {
+                    show: true, // ⬅️ 动态显示标签
+                        formatter: '{@[3]}', // 同样显示类型名称
+                        fontSize: 10
+                },
+
+                // ⬇️ 【第2步】添加 "emphasis" (高亮/悬停) 状态
+                emphasis: {
+                    // 当鼠标悬停时
+                    label: {
+                        show: true, // ⬅️ 动态显示标签
+                        formatter: '{@[3]}', // 同样显示类型名称
+                        fontSize: 12, // 我们可以让它更清晰一点
+                        fontWeight: 'bold', // 加粗
+                        color: '#000' // 纯黑色
+                    }
+                },
+
+                itemStyle: {
+                    color: 'rgba(25, 134, 231, 0.6)'
+                }
+            }]
+        };
+        myChart2.setOption(option2);
+    </script>
+</body>
+</html>

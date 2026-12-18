@@ -1,0 +1,15 @@
+# 敏感配置（含数据库密码，不提交）
+config.json
+
+# 分析结果缓存（运行时生成，不提交）
+analyzer/SenrenBanka.json
+analyzer/*.tmp
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE
+.idea/
+.vscode/

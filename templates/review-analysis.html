@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <title>Steam Data Analysis - Review Analysis</title>
+    <meta content="Responsive admin theme build on top of Bootstrap 4" name="description">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/metismenu.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/custom.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div class="header-bg">
+        <header id="topnav">
+            <div class="topbar-main">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <a href="/home" class="brand">
+                            <svg class="brand-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+                                <path d="M8 20l5-6 4 4 6-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                            </svg>
+                            <span class="brand-text">STEAM 数据分析</span>
+                        </a>
+
+                        <ul class="topbar-right">
+                            <li class="topbar-item d-none d-md-inline-flex">
+                                <a class="fullscreen-btn" href="#" id="btn-fullscreen">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                                    <span class="fs-tip">全屏</span>
+                                </a>
+                            </li>
+                            <li class="topbar-item">
+                                <div class="user-capsule dropdown">
+                                    <a class="user-toggle dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                                        <span class="user-avatar">{{ username[0] }}</span>
+                                        <span class="user-name">{{ username }}</span>
+                                        <i class="mdi mdi-chevron-down user-arrow"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right user-menu">
+                                        <div class="user-menu-head">
+                                            <span class="user-avatar sm">{{ username[0] }}</span>
+                                            <div>
+                                                <div class="user-menu-label">当前用户</div>
+                                                <div class="user-menu-name">{{ username }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-power text-danger"></i> 退出登录</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="topbar-item d-lg-none">
+                                <a class="navbar-toggle nav-link">
+                                    <div class="lines"><span></span><span></span><span></span></div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="page-head">
+                <div class="container-fluid">
+                    <div class="page-head-inner">
+                        <h2 class="page-head-title">评价分析</h2>
+                        <ol class="breadcrumb page-head-crumb">
+                            <li class="breadcrumb-item">数据分析</li>
+                            <li class="breadcrumb-item active">评价分析</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navbar-custom">
+                <div class="container-fluid">
+                    <div id="navigation">
+                        <ul class="navigation-menu">
+                            <li class="has-submenu">
+                                <a href="/home"><i class="dripicons-home"></i> 首页 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/table"><i class="dripicons-document-new"></i> 数据表格 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/search"><i class="dripicons-search"></i> 游戏搜索 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/price"><i class="dripicons-graph-bar"></i> 数据分析 </a>
+                                <ul class="submenu">
+                                    <li><a href="/price">价格分析</a></li>
+                                    <li><a href="/type">类型分析</a></li>
+                                    <li><a href="/review">评价分析</a></li>
+                                    <li><a href="/year">年份分析</a></li>
+                                    <li><a href="/advanced">高级洞察</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        </div>
+                </div>
+            </div>
+            </header>
+        </div>
+    <div class="wrapper">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">游戏评论等级分布 (数量)</h4>
+                            <div id="review_count_chart" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-success">"好评如潮" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-success">${{ good_vs_bad_analysis.good_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 热门类型</h6>
+                            <div id="good_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-danger">"差评如潮" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-danger">${{ good_vs_bad_analysis.bad_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 差评如潮类型</h6>
+                            <div id="bad_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-success">"特别好评" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-success">${{ good_vs_bad_analysis.good_little_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 热门类型</h6>
+                            <div id="good_little_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-danger">"特别差评" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-danger">${{ good_vs_bad_analysis.bad_little_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 特别差评类型</h6>
+                            <div id="bad_little_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-success">"好评" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-success">${{ good_vs_bad_analysis.good_normal_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 热门类型</h6>
+                            <div id="good_normal_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-danger">"差评" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-danger">${{ good_vs_bad_analysis.bad_normal_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 差评类型</h6>
+                            <div id="bad_normal_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row">
+                <div class="col-xl-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-success">"多半好评" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-success">${{ good_vs_bad_analysis.mostly_good_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 多半好评类型</h6>
+                            <div id="mostly_good_little_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-warning">"褒贬不一" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-warning">${{ good_vs_bad_analysis.mixed_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 褒贬不一类型</h6>
+                            <div id="mixed_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4 text-danger">"多半差评" 游戏特征</h4>
+                            <h5 class="text-muted">平均价格: <span class="text-danger">${{ good_vs_bad_analysis.mostly_bad_games.avg_price }}</span></h5>
+                            <hr>
+                            <h6 class="text-muted">Top 5 多半差评类型</h6>
+                            <div id="mostly_bad_little_games_chart" style="width: 100%;height: 350px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    <footer class="footer">
+        Copyright &copy; 2025. Steam Game Analysis
+    </footer>
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/jquery.slimscroll.js"></script>
+    <script src="/static/js/waves.min.js"></script>
+    <script src="/static/js/echarts.js"></script>
+
+    {#  【图表1】评论-数量 饼图  #}
+    <script>
+        var reviewData = {{ reviews|safe }};
+        var chartData1 = [];
+        Object.keys(reviewData).forEach(function(key) {
+            chartData1.push({ name: key, value: reviewData[key] });
+        });
+
+        var chartDom1 = document.getElementById('review_count_chart');
+        var myChart1 = echarts.init(chartDom1);
+        var option1 = {
+            tooltip: { trigger: 'item' },
+            legend: {
+                orient: 'vertical',
+                left: 'left',
+            },
+            series: [{
+                name: '评论等级',
+                type: 'pie',
+                radius: '70%',
+                data: chartData1,
+                emphasis: {
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowOffsetX: 0,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }]
+        };
+        myChart1.setOption(option1);
+    </script>
+
+    {#  【图表2】神作 vs 烂作 对比图 #}
+    <script>
+        var analysisData = {{ good_vs_bad_analysis|tojson|safe }};
+
+        // --- 辅助函数：转换 {k:v} 为 ECharts 需要的 [keys] 和 [values] ---
+        function processChartData(dataDict) {
+            var keys = Object.keys(dataDict);
+            var values = Object.values(dataDict);
+            return { keys: keys.reverse(), values: values.reverse() };
+        }
+
+        // --- 1. "好评如潮" 图表 ---
+        var goodData = processChartData(analysisData.good_games.top_types);
+        var chartDom2 = document.getElementById('good_games_chart');
+        var myChart2 = echarts.init(chartDom2);
+        var option2 = {
+            tooltip: { trigger: 'axis' },
+            xAxis: { type: 'value', name: '数量' },
+            yAxis: { type: 'category', data: goodData.keys, axisLabel: { interval: 0 } },
+            grid: { left: '25%' }, // 留出空间给Y轴标签
+            series: [{
+                data: goodData.values,
+                type: 'bar',
+                itemStyle: { color: '#28a745' } // 绿色
+            }]
+        };
+        myChart2.setOption(option2);
+
+        // --- 2. "差评如潮" 图表 ---
+        var badData = processChartData(analysisData.bad_games.top_types);
+        var chartDom3 = document.getElementById('bad_games_chart');
+        var myChart3 = echarts.init(chartDom3);
+        var option3 = {
+            tooltip: { trigger: 'axis' },
+            xAxis: { type: 'value', name: '数量' },
+            yAxis: { type: 'category', data: badData.keys, axisLabel: { interval: 0 } },
+            grid: { left: '25%' }, // 留出空间给Y轴标签
+            series: [{
+                data: badData.values,
+                type: 'bar',
+                itemStyle: { color: '#dc3545' } // 红色
+            }]
+        };
+        myChart3.setOption(option3);
+    </script>
+
+
+    <script>
+        var analysisData = {{ good_vs_bad_analysis|tojson|safe }};
+
+        // --- 辅助函数：转换 {k:v} 为 ECharts 需要的 [keys] 和 [values] ---
+        function processChartData(dataDict) {
+            var keys = Object.keys(dataDict);
+            var values = Object.values(dataDict);
+            return { keys: keys.reverse(), values: values.reverse() };
+        }
+
+        // --- 1. "特别好评" 图表 ---
+        var goodlittleData = processChartData(analysisData.good_little_games.top_types);
+        var chartDom4 = document.getElementById('good_little_games_chart');
+        var myChart4 = echarts.init(chartDom4);
+        var option4 = {
+            tooltip: { trigger: 'axis' },
+            xAxis: { type: 'value', name: '数量' },
+            yAxis: { type: 'category', data: goodlittleData.keys, axisLabel: { interval: 0 } },
+            grid: { left: '25%' }, // 留出空间给Y轴标签
+            series: [{
+                data: goodlittleData.values,
+                type: 'bar',
+                itemStyle: { color: '#28a745' } // 绿色
+            }]
+        };
+        myChart4.setOption(option4);
+        // 特别差评
+        var badlittleData = processChartData(analysisData.bad_little_games.top_types);
+        var chartDom5 = document.getElementById('bad_little_games_chart');
+        var myChart5 = echarts.init(chartDom5);
+        var option5 = {
+            tooltip: { trigger: 'axis' },
+            xAxis: { type: 'value', name: '数量' },
+            yAxis: { type: 'category', data: badlittleData.keys, axisLabel: { interval: 0 } },
+            grid: { left: '25%' }, // 留出空间给Y轴标签
+            series: [{
+                data: badlittleData.values,
+                type: 'bar',
+                itemStyle: { color: '#dc3545' } // 绿色
+            }]
+        };
+        myChart5.setOption(option5);
+
+
+    </script>
+
+
+    <script>
+        var analysisData = {{ good_vs_bad_analysis|tojson|safe }};
+
+        // --- 辅助函数：转换 {k:v} 为 ECharts 需要的 [keys] 和 [values] ---
+        function processChartData(dataDict) {
+            var keys = Object.keys(dataDict);
+            var values = Object.values(dataDict);
+            return { keys: keys.reverse(), values: values.reverse() };
+        }
+
+        // --- 1. "多半好评" 图表 ---
+        var mostlygoodlittleData = processChartData(analysisData.mostly_good_games.top_types);
+        var chartDom6 = document.getElementById('mostly_good_little_games_chart');
+        var myChart6 = echarts.init(chartDom6);
+        var option6 = {
+            tooltip: { trigger: 'axis' },
+            xAxis: { type: 'value', name: '数量' },
+            yAxis: { type: 'category', data: mostlygoodlittleData.keys, axisLabel: { interval: 0 } },
+            grid: { left: '25%' }, // 留出空间给Y轴标签
+            series: [{
+                data: mostlygoodlittleData.values,
+                type: 'bar',
+                itemStyle: { color: '#28a745' } // 绿色
+            }]
+        };
+        myChart6.setOption(option6);
+
+        // 多半差评
+        var mostlybadlittleData = processChartData(analysisData.mostly_bad_games.top_types);
+        var chartDom7 = document.getElementById('mostly_bad_little_games_chart');
+        var myChart7 = echarts.init(chartDom7);
+        var option7 = {
+            tooltip: { trigger: 'axis' },
+            xAxis: { type: 'value', name: '数量' },
+            yAxis: { type: 'category', data: mostlybadlittleData.keys, axisLabel: { interval: 0 } },
+            grid: { left: '25%' }, // 留出空间给Y轴标签
+            series: [{
+                data: mostlybadlittleData.values,
+                type: 'bar',
+                itemStyle: { color: '#dc3545' } // 绿色
+            }]
+        };
+        myChart7.setOption(option7);
+
+
+    </script>
+
+    <script>
+    var analysisData = {{ good_vs_bad_analysis|tojson|safe }};
+
+    function processChartData(dataDict) {
+        var keys = Object.keys(dataDict);
+        var values = Object.values(dataDict);
+        return { keys: keys.reverse(), values: values.reverse() };
+    }
+
+    // 好评 normal
+    var goodNormalData = processChartData(analysisData.good_normal_games.top_types);
+    var chartDom8 = document.getElementById('good_normal_games_chart');
+    var myChart8 = echarts.init(chartDom8);
+    var option8 = {
+        tooltip: { trigger: 'axis' },
+        xAxis: { type: 'value', name: '数量' },
+        yAxis: { type: 'category', data: goodNormalData.keys, axisLabel: { interval: 0 } },
+        grid: { left: '25%' },
+        series: [{ data: goodNormalData.values, type: 'bar', itemStyle: { color: '#28a745' } }] // 绿色
+    };
+    myChart8.setOption(option8);
+
+    // 差评 normal
+    var badNormalData = processChartData(analysisData.bad_normal_games.top_types);
+    var chartDom9 = document.getElementById('bad_normal_games_chart');
+    var myChart9 = echarts.init(chartDom9);
+    var option9 = {
+        tooltip: { trigger: 'axis' },
+        xAxis: { type: 'value', name: '数量' },
+        yAxis: { type: 'category', data: badNormalData.keys, axisLabel: { interval: 0 } },
+        grid: { left: '25%' },
+        series: [{ data: badNormalData.values, type: 'bar', itemStyle: { color: '#dc3545' } }] // 红色
+    };
+    myChart9.setOption(option9);
+
+    // 褒贬不一 mixed
+    var mixedData = processChartData(analysisData.mixed_games.top_types);
+    var chartDom10 = document.getElementById('mixed_games_chart');
+    var myChart10 = echarts.init(chartDom10);
+    var option10 = {
+        tooltip: { trigger: 'axis' },
+        xAxis: { type: 'value', name: '数量' },
+        yAxis: { type: 'category', data: mixedData.keys, axisLabel: { interval: 0 } },
+        grid: { left: '25%' },
+        series: [{ data: mixedData.values, type: 'bar', itemStyle: { color: '#fd7e14' } }] // 橙色
+    };
+    myChart10.setOption(option10);
+    </script>
+</body>
+</html>

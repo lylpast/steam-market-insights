@@ -1,0 +1,18 @@
+{
+    "mysql": {
+        "host": "localhost",
+        "port": 3306,
+        "database": "steam_data",
+        "user": "root",
+        "password": "YOUR_MYSQL_PASSWORD",
+        "charset": "utf8mb4"
+    },
+    "path": {
+        "chromedriver": "YOUR_CHROMEDRIVER_PATH",
+        "chrome": "YOUR_CHROME_PATH"
+    },
+    "spider": {
+        "driver_path": "",
+        "chrome_path": ""
+    }
+}

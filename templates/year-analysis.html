@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <title>Steam Data Analysis - Year Analysis</title>
+    <meta content="Responsive admin theme build on top of Bootstrap 4" name="description">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/metismenu.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/custom.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div class="header-bg">
+        <header id="topnav">
+            <div class="topbar-main">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <a href="/home" class="brand">
+                            <svg class="brand-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+                                <path d="M8 20l5-6 4 4 6-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                            </svg>
+                            <span class="brand-text">STEAM 数据分析</span>
+                        </a>
+
+                        <ul class="topbar-right">
+                            <li class="topbar-item d-none d-md-inline-flex">
+                                <a class="fullscreen-btn" href="#" id="btn-fullscreen">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                                    <span class="fs-tip">全屏</span>
+                                </a>
+                            </li>
+                            <li class="topbar-item">
+                                <div class="user-capsule dropdown">
+                                    <a class="user-toggle dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                                        <span class="user-avatar">{{ username[0] }}</span>
+                                        <span class="user-name">{{ username }}</span>
+                                        <i class="mdi mdi-chevron-down user-arrow"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right user-menu">
+                                        <div class="user-menu-head">
+                                            <span class="user-avatar sm">{{ username[0] }}</span>
+                                            <div>
+                                                <div class="user-menu-label">当前用户</div>
+                                                <div class="user-menu-name">{{ username }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-power text-danger"></i> 退出登录</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="topbar-item d-lg-none">
+                                <a class="navbar-toggle nav-link">
+                                    <div class="lines"><span></span><span></span><span></span></div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="page-head">
+                <div class="container-fluid">
+                    <div class="page-head-inner">
+                        <h2 class="page-head-title">年份分析</h2>
+                        <ol class="breadcrumb page-head-crumb">
+                            <li class="breadcrumb-item">数据分析</li>
+                            <li class="breadcrumb-item active">年份分析</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="navbar-custom">
+                <div class="container-fluid">
+                    <div id="navigation">
+                        <ul class="navigation-menu">
+                            <li class="has-submenu">
+                                <a href="/home"><i class="dripicons-home"></i> 首页 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/table"><i class="dripicons-document-new"></i> 数据表格 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/search"><i class="dripicons-search"></i> 游戏搜索 </a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/price"><i class="dripicons-graph-bar"></i> 数据分析 </a>
+                                <ul class="submenu">
+                                    <li><a href="/price">价格分析</a></li>
+                                    <li><a href="/type">类型分析</a></li>
+                                    <li><a href="/review">评价分析</a></li>
+                                    <li><a href="/year">年份分析</a></li>
+                                    <li><a href="/advanced">高级洞察</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        </div>
+                </div>
+            </div>
+            </header>
+        </div>
+    <div class="wrapper">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">游戏发行年份统计 (数量)</h4>
+                            <div id="year_count_chart" style="width: 100%;height: 400px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mt-0 header-title mb-4">热门游戏类型年度趋势</h4>
+                            <div id="year_vs_type_chart" style="width: 100%;height: 500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    <footer class="footer">
+        Copyright &copy; 2025. Steam Game Analysis
+    </footer>
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/jquery.slimscroll.js"></script>
+    <script src="/static/js/waves.min.js"></script>
+    <script src="/static/js/echarts.js"></script>
+
+    {#  【图表1】年份-数量 柱状图  #}
+    <script>
+        var yearData = {{ years|tojson|safe }};
+        var keys1 = Object.keys(yearData);
+        var values1 = Object.values(yearData);
+
+        var chartDom1 = document.getElementById('year_count_chart');
+        var myChart1 = echarts.init(chartDom1);
+        var option1 = {
+            tooltip: { trigger: 'axis' },
+            xAxis: {
+                type: 'category',
+                data: keys1,
+                name: '年份'
+            },
+            yAxis: { name: '游戏数量', type: 'value' },
+            series: [{
+                data: values1,
+                type: 'bar',
+                itemStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        {offset: 0, color: '#0ea5e9'},
+                        {offset: 1, color: '#1e3a8a'}
+                    ])
+                }
+            }]
+        };
+        myChart1.setOption(option1);
+    </script>
+
+    {#  【图表2】年度趋势 堆叠面积图 #}
+    <script>
+        var trendData = {{ type_trends_by_year|tojson|safe }};
+
+        // ▼▼▼ 【关键修复】 在这里添加一个安全检查 ▼▼▼
+        // 必须检查 trendData 不为空, 且它包含我们需要的 series 数组, 且该数组不能为空
+        if (trendData && trendData.series && trendData.series.length > 0) {
+
+            var chartDom2 = document.getElementById('year_vs_type_chart');
+            var myChart2 = echarts.init(chartDom2);
+            var option2 = {
+                title: {
+                    text: 'Top 20 游戏类型发行量趋势'
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'cross',
+                        label: {
+                            backgroundColor: '#6a7985'
+                        }
+                    }
+                },
+                legend: {
+                    data: trendData.legend, // 现在是安全的
+                    type: 'scroll', // 图例可滚动
+                    bottom: 10
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '15%', // 留出空间给图例
+                    containLabel: true
+                },
+                xAxis: [{
+                    type: 'category',
+                    boundaryGap: false,
+                    data: trendData.years // 现在是安全的
+                }],
+                yAxis: [{
+                    type: 'value',
+                    name: '游戏数量'
+                }],
+                series: trendData.series // 现在是安全的
+            };
+            myChart2.setOption(option2);
+
+        } else {
+            // 【重要】如果数据为空或加载失败，就显示一条提示信息
+            document.getElementById('year_vs_type_chart').innerHTML =
+                '<h5 class="text-muted text-center" style="padding-top: 50px;">热门类型趋势分析无可用数据</h5>';
+        }
+        // ▲▲▲ 【修复结束】 ▲▲▲
+    </script>
+</body>
+</html>
